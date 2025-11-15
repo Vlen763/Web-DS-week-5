@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Dashboard Layout</title>
+
+        <style>
+            body {
+                margin: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color: #f5f7fa;
+                color: var(--text);
+                line-height: 1.6;
+            }
+            .dashboard {
+                display: grid;
+                grid-template-columns: 220px 1fr 260px;
+                min-height: 100vh;
+            }
+
+            .sidebar {
+                background-color: #2c3e50;
+                color: white;
+                padding: 25px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                box-shadow: var(--shadow);
+            }
+            .sidebar h2 { margin-top: 0; margin-bottom: 30px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+            .sidebar nav { display: flex; flex-direction: column; gap: 12px; }
+            .sidebar a { 
+                cursor: pointer; 
+                color: #bdc3c7; 
+                padding: 12px 15px; 
+                border-radius: 
+                var(--radius);
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;}
+            .sidebar a:hover { background-color: #34495e; color: white; }
+            .sidebar a.active { 
+                font-weight: bold;
+                background-color: var(--primary);
+                color: white;
+            }
+
+            .upgrade {
+                background-color: #e74c3c;
+                color: white;
+                border: none;
+                padding: 12px;
+                border-radius: var(--radius);
+                cursor: pointer;
+                margin-top:auto;
+                transition: all 0.3s ease;
+            }
+            .upgrade:hover {
+                background-color: #5e1108;
+            }
+            .main-content {
+                padding: 30px;
+                background-color: var(--light);
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+            .Welcome-card {
+                background-color: var(--white);
+                padding: 25px;
+                border-radius: 8px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                position: relative;
+                overflow: hidden;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+            .stat-box {
+                background-color: white;
+                padding: 18px;
+                border-radius: 8px;
+                text-align: center;
+                font-size: 24px;
+                font-weight: bold;
+            }
+            .courses, .course-list {
+                display:grid;
+                gap:15px;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .course-card {
+                padding: 15px;
+                border-radius: 8px;
+                color: white;
+                font-weight: bold;
+            }
+            .c1 { background-color: #3498db; }
+            .c2 { background-color: #9b59b6; }
+            .c3 { background-color: #e67e22; }
+            .profile-cards {
+                background-color: #bdc3c7;
+                padding: 25px;
+                text-align: left;
+                color: white;
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+    
+            .profile-cards h4, .profile-cards h5, .profile-cards .role {
+                color: white;
+            }
+            .profile-cards ul li{
+                color: #ecf0f1;
+            }
+            .avatar {
+                width: 85px;
+                height: 85px;
+                border-radius: 50%;
+                border: 3px solid #3498db;
+            }
+
+            .profile-cards h4, .profile-cards h5, .languages, .reminders, .profile-cards .role {
+                margin: 0;
+                align-items: left;
+                justify-items: left;
+            }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            .sidebar, .profile-cards {
+                order: -1;
+                width: 100%;
+            }
+        }
+
+        </style>
+    </head>
+    <body>
+        <div class="dashboard">
+        <div class="sidebar">
+            <h2>MyApp</h2>
+            <nav>
+                <a class="active" href="#">Dashboard</a>
+                <a>Courses</a>
+                <a>Messages</a>
+                <a>Settings</a>
+            </nav>
+            <button class="upgrade">Upgrade Plan</button>
+        </div>
+        <div class="main-content">
+            <header class="Welcome-card">
+                <h3>Welcome back, Vlen</h3>
+                <p>You completed 57% of your courses this week. keep it up!</p>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-box">
+                    <h4>Hours Studied</h4>
+                    <p class="value">32h</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Courses Completed</h4>
+                    <p class="value">8</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Active Courses</h4>
+                    <p class="value">5</p>
+                </div>
+            </section>
+
+            <section class="courses">
+                <h3>Your Courses</h3>
+                <div class="course-list">
+                    <div class ="course-card c1">English Grammar</div>
+                    <div class ="course-card c2">Phrasal Verbs</div>
+                    <div class ="course-card c3">Vocabulary Training</div>
+                    </div>
+            </section>
+        </div>
+
+        <div class="profile-cards">
+        <img src="Gemini_Generated_Image_4i1lh94i1lh94i1l (1).jpg" alt="Vlen Dan" class="avatar">
+        <h4>Vlen Dan</h4>
+        <p class="role">Student</p>
+
+        <hr>
+
+        <h5>Languages</h5>
+        <ul class="languages">
+            <li>English</li>
+            <li>Spanish</li>
+            <li>French</li>
+        </ul>
+        <hr>
+        <h5>Reminders</h5>
+        <ul class="reminders">
+            <li>Vocabulary practice</li>
+            <li>Grammar homework</li>
+            <li>Submit project proposal</li>
+        </ul>
+    </div>
+
+    </body>
+</html>

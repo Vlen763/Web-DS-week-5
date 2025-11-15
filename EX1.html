@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Hello Grid</title>
+
+    </head>
+    <style>
+        .container {
+            display: grid;
+            grid-template-columns: 200px 200px 200px; 
+            grid-template-rows: 100px 100px 100px 100px;
+            gap: 10px;
+            background-color: black;
+            padding: 10px;
+            width: max-content;
+        }
+
+        .box {
+            background-color: blue;
+            border: 2px solid black;
+            border-radius: 5px;
+            display: flex;
+            justify-content: left;
+            align-items: left;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+        }
+        .a, .b, .c, .d, .e, .f {
+            background-color: blue;
+            color: white;
+        }
+        .a {
+           grid-column: 1/4;
+           grid-row: 1;
+        }
+
+        .b {
+            grid-column: 1;
+            grid-row: 2/4;  
+        }
+
+        .c {
+            grid-column: 2/3;
+            grid-row: 2;
+        }
+
+        .d {
+           grid-column: 3;
+           grid-row: 2;
+        }
+
+        .e {
+            grid-column: 2/4;
+            grid-row: 3;
+        }
+
+        .f {
+            grid-column: 1/4;
+            grid-row: 4;
+        }
+    </style>
+    <body>
+        <div class="container">
+            <div class="box a">A</div>
+            <div class="box b">B</div>
+            <div class="box c">C</div>
+            <div class="box d">D</div>
+            <div class="box e">E</div>
+            <div class="box f">F</div>
+
+        </div>
+    </body>
+
+</html>
